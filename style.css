@@ -1,0 +1,210 @@
+/* Paleta de colores basada en tu panda */
+:root {
+    --color-background: #F8F8F8;
+    --color-title: #E57373;
+    --color-text: #5A5A5A;
+    --color-button-bg: #FFD700;
+    --color-button-hover: #FFC107;
+    --color-button-shadow: rgba(255, 215, 0, 0.4);
+    --color-modal-bg: rgba(0,0,0,0.7);
+    --color-modal-text: #E57373;
+}
+
+body {
+    background-color: var(--color-background);
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+    overflow-x: hidden;
+    overflow-y: auto; 
+}
+
+.container {
+    padding: 2rem;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+.title {
+    color: var(--color-title);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    color: var(--color-text);
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.add-button {
+    background-color: var(--color-button-bg);
+    color: #fff;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 2rem;
+    box-shadow: 0 4px 10px var(--color-button-shadow);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.add-button:hover {
+    background-color: var(--color-button-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px var(--color-button-shadow);
+}
+
+.main-content-area {
+    position: relative;
+    width: 100%;
+    margin-top: 2rem;
+}
+
+.panda-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+    position: relative;
+    z-index: 1;
+}
+
+.panda-container img:hover {
+    transform: scale(1.05);
+}
+
+.flower-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.flower {
+    position: absolute;
+    font-size: 2rem;
+    top: -50px;
+    animation: fall linear infinite;
+    opacity: 0;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 1;
+    }
+}
+
+/* AJUSTES PARA EL MODAL Y RESPONSIVIDAD */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-modal-bg);
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    text-align: center;
+    max-width: 90%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.close-button {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.special-image {
+    max-width: 100%;
+    max-height: 70vh;
+    width: auto;
+    height: auto;
+    display: block;
+    margin: 15px auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.modal-text {
+    color: var(--color-modal-text);
+    font-size: 1.3rem;
+    margin-top: 15px;
+    padding: 0 10px; 
+}
+
+/* Responsividad general */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2rem;
+    }
+    .subtitle {
+        font-size: 1rem;
+    }
+    .container {
+        padding: 1rem;
+    }
+    .add-button {
+        font-size: 1rem;
+        padding: 0.8rem 1.5rem;
+    }
+    .modal-content {
+        padding: 15px;
+        max-width: 95%;
+        max-height: 95vh;
+    }
+    .close-button {
+        font-size: 24px;
+        top: 5px;
+        right: 10px;
+    }
+    .special-image {
+        max-height: 65vh;
+    }
+    .modal-text {
+        font-size: 1.1rem;
+    }
+}
